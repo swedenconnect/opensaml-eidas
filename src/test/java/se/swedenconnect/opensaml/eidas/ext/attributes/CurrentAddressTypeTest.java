@@ -342,11 +342,46 @@ public class CurrentAddressTypeTest extends OpenSAMLTestBase {
     Assertions.assertEquals(AttributeConstants.EIDAS_CURRENT_ADDRESS_ATTRIBUTE_FRIENDLY_NAME,
         attribute2.getFriendlyName());
 
-    final List<XMLObject> values = attribute.getAttributeValues();
+    final List<XMLObject> values = attribute2.getAttributeValues();
     Assertions.assertTrue(values.size() == 1);
     Assertions.assertTrue(values.get(0) instanceof CurrentAddressType);
     final CurrentAddressType address2 = (CurrentAddressType) values.get(0);
     verify(address, address2);
+  }
+
+  /**
+   * Test that an unmarshalled address is written Base64 encoded when its parent is marshalled again.
+   *
+   * @throws Exception for errors
+   */
+  @Test
+  public void testMarshallAgainAfterUnmarshall() throws Exception {
+    final Attribute attribute = AttributeUtils.createAttribute(
+        AttributeConstants.EIDAS_CURRENT_ADDRESS_ATTRIBUTE_NAME,
+        AttributeConstants.EIDAS_CURRENT_ADDRESS_ATTRIBUTE_FRIENDLY_NAME);
+    final CurrentAddressType address = AttributeUtils.createAttributeValueObject(CurrentAddressType.class);
+    fill(address);
+    attribute.getAttributeValues().add(address);
+
+    final String xml = SerializeSupport.nodeToString(XMLObjectSupport.marshall(attribute));
+    final Document doc = XMLObjectProviderRegistrySupport.getParserPool()
+        .parse(new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8)));
+    final Attribute attribute2 = (Attribute) XMLObjectSupport.getUnmarshaller(Attribute.DEFAULT_ELEMENT_NAME)
+        .unmarshall(doc.getDocumentElement());
+
+    // Changing the attribute releases its DOM, so it is marshalled again.
+    attribute2.setFriendlyName("Changed");
+    final Element element = XMLObjectSupport.marshall(attribute2);
+
+    final Element valueElement = (Element) element.getElementsByTagNameNS(
+        AttributeValue.DEFAULT_ELEMENT_NAME.getNamespaceURI(), AttributeValue.DEFAULT_ELEMENT_LOCAL_NAME).item(0);
+    Assertions.assertEquals(0, valueElement.getElementsByTagNameNS("*", "*").getLength());
+    Assertions.assertTrue(new String(Base64Support.decode(valueElement.getTextContent().trim()),
+        StandardCharsets.UTF_8).contains("Korta gatan"));
+
+    final Attribute attribute3 =
+        (Attribute) XMLObjectSupport.getUnmarshaller(Attribute.DEFAULT_ELEMENT_NAME).unmarshall(element);
+    verify(address, (CurrentAddressType) attribute3.getAttributeValues().get(0));
   }
 
   private static void fill(final CurrentAddressStructuredType address) {

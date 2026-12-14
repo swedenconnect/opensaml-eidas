@@ -73,7 +73,15 @@ public class CurrentAddressTypeUnmarshaller extends CurrentAddressStructuredType
       childNode = childNode.getNextSibling();
     }
 
-    return super.unmarshall(newDocument != null ? newDocument.getDocumentElement() : domElement);
+    if (newDocument == null) {
+      return super.unmarshall(domElement);
+    }
+    final XMLObject object = super.unmarshall(newDocument.getDocumentElement());
+
+    // The cached DOM must be the received element, holding the Base64 encoded value, and not the element with the
+    // decoded address elements. Otherwise, a parent that is marshalled again would include the decoded elements.
+    object.setDOM(domElement);
+    return object;
   }
 
   /**
