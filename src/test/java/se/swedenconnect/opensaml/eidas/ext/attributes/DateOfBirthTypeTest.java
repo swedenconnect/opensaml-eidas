@@ -15,6 +15,8 @@
  */
 package se.swedenconnect.opensaml.eidas.ext.attributes;
 
+import java.time.LocalDate;
+
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.opensaml.core.xml.io.UnmarshallingException;
@@ -111,6 +113,25 @@ public class DateOfBirthTypeTest extends OpenSAMLTestBase {
 
     Assertions.assertThrows(UnmarshallingException.class,
         () -> XMLObjectSupport.getUnmarshaller(DateOfBirthType.TYPE_NAME).unmarshall(xml));
+  }
+
+  /**
+   * Tests that a date with a time zone, which is a valid {@code xsd:date}, can be unmarshalled.
+   *
+   * @throws Exception for errors
+   */
+  @Test
+  public void testUnmarshallWithTimeZone() throws Exception {
+    final DateOfBirthType date = (DateOfBirthType) XMLObjectSupport.buildXMLObject(DateOfBirthType.TYPE_NAME);
+    date.setDate(1969, 11, 29);
+    final Element xml = XMLObjectSupport.marshall(date);
+
+    for (final String value : new String[] { "1969-11-29Z", "1969-11-29+01:00", "1969-11-29-05:00" }) {
+      xml.setTextContent(value);
+      final DateOfBirthType date2 =
+          (DateOfBirthType) XMLObjectSupport.getUnmarshaller(DateOfBirthType.TYPE_NAME).unmarshall(xml);
+      Assertions.assertEquals(LocalDate.of(1969, 11, 29), date2.getDate(), value);
+    }
   }
 
 }
