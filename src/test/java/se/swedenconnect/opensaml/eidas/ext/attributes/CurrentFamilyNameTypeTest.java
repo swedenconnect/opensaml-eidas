@@ -149,4 +149,29 @@ public class CurrentFamilyNameTypeTest extends OpenSAMLTestBase {
             .getAttributeValues().get(1)).getValue());
   }
 
+  /**
+   * Tests that the numeric {@code xsd:boolean} values {@code 1} and {@code 0} are accepted for {@code LatinScript},
+   * and that they are written in the same form when marshalled again.
+   *
+   * @throws Exception for errors
+   */
+  @Test
+  public void testLatinScriptNumeric() throws Exception {
+    for (final String value : new String[] { "1", "0" }) {
+      final CurrentFamilyNameType cfn =
+          (CurrentFamilyNameType) XMLObjectSupport.buildXMLObject(CurrentFamilyNameType.TYPE_NAME);
+      cfn.setValue("Karlsson");
+      final Element element = XMLObjectSupport.marshall(cfn);
+      element.setAttributeNS(null, TransliterationStringType.LATIN_SCRIPT_ATTRIB_NAME, value);
+
+      final CurrentFamilyNameType cfn2 = (CurrentFamilyNameType) XMLObjectSupport
+          .getUnmarshaller(CurrentFamilyNameType.TYPE_NAME).unmarshall(element);
+      Assertions.assertEquals("1".equals(value), cfn2.getLatinScript());
+
+      cfn2.releaseDOM();
+      final Element element2 = XMLObjectSupport.marshall(cfn2);
+      Assertions.assertEquals(value, element2.getAttribute(TransliterationStringType.LATIN_SCRIPT_ATTRIB_NAME));
+    }
+  }
+
 }

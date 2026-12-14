@@ -22,6 +22,8 @@
 
 - When a received `CurrentAddress` attribute was changed and marshalled again, for example by a proxy service, the address was written as plain XML elements instead of the Base64 encoded value. The address is now written as it was received. See [#55](https://github.com/swedenconnect/opensaml-eidas/issues/55).
 
+- A received name attribute with `LatinScript="1"` was read as `false`, so the value was taken as a non-Latin script variant. The values `1` and `0` are now read as `true` and `false`, and are written back in the same form. See [#56](https://github.com/swedenconnect/opensaml-eidas/issues/56).
+
 ### 3.3.3
 
 **Date:** 2026-11-01

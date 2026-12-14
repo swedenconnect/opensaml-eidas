@@ -38,7 +38,7 @@ public class TransliterationStringTypeMarshaller extends XSStringMarshaller {
 
     if (tstring.getLatinScriptXSBooleanValue() != null) {
       domElement.setAttributeNS(null, TransliterationStringType.LATIN_SCRIPT_ATTRIB_NAME,
-          tstring.getLatinScriptXSBooleanValue().getValue().toString());
+          tstring.getLatinScriptXSBooleanValue().toString());
     }
   }
 

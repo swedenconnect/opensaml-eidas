@@ -17,6 +17,7 @@ package se.swedenconnect.opensaml.eidas.ext.attributes.impl;
 
 import org.opensaml.core.xml.XMLObject;
 import org.opensaml.core.xml.io.UnmarshallingException;
+import org.opensaml.core.xml.schema.XSBooleanValue;
 import org.opensaml.core.xml.schema.impl.XSStringUnmarshaller;
 import org.w3c.dom.Attr;
 import se.swedenconnect.opensaml.eidas.common.EidasConstants;
@@ -40,7 +41,7 @@ public class TransliterationStringTypeUnmarshaller extends XSStringUnmarshaller 
     if (attribute.getLocalName().equals(TransliterationStringType.LATIN_SCRIPT_ATTRIB_NAME)
         && (attribute.getNamespaceURI() == null
         || EidasConstants.EIDAS_NP_NS.equals(attribute.getNamespaceURI()))) {
-      tstring.setLatinScript(Boolean.parseBoolean(attribute.getValue()));
+      tstring.setLatinScript(XSBooleanValue.valueOf(attribute.getValue()));
     }
   }
 
