@@ -14,6 +14,8 @@
 
 - An `AuthnRequest` failed to unmarshal if a `RequestedAttribute` held values as `<eidas:AttributeValue>` elements, which is how the eIDAS schema defines them. These elements are now accepted, together with `<saml2:AttributeValue>`. See [#51](https://github.com/swedenconnect/opensaml-eidas/issues/51).
 
+- [RequestedAttributeTemplates](https://github.com/swedenconnect/opensaml-eidas/blob/main/src/main/java/se/swedenconnect/opensaml/eidas/ext/RequestedAttributeTemplates.java) created a `RequestedAttribute` without the `isRequired` attribute when `null` was given, although the eIDAS schema requires it. `null` is now treated as `false`. See [#52](https://github.com/swedenconnect/opensaml-eidas/issues/52).
+
 ### 3.3.3
 
 **Date:** 2026-11-01
