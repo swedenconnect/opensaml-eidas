@@ -16,6 +16,8 @@
 package se.swedenconnect.opensaml.eidas.metadata;
 
 import java.security.cert.X509Certificate;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -53,6 +55,32 @@ public class MetadataServiceListTest extends OpenSAMLTestBase {
     Assertions.assertEquals(14, mdsl.getMetadataLists().size());
     Assertions.assertEquals("file:///opt/webapp/configEidas/aggregation/mdServiceList.xml",
         mdsl.getDistributionPoints().getDistributionPoints().get(0).getURI());
+  }
+
+  /**
+   * Tests that {@code IssueDate} and {@code NextUpdate} are marshalled and unmarshalled.
+   *
+   * @throws Exception for errors
+   */
+  @Test
+  public void testMarshallDates() throws Exception {
+    final MetadataServiceList mdsl = (MetadataServiceList) XMLObjectSupport
+        .getUnmarshaller(MetadataServiceList.DEFAULT_ELEMENT_NAME).unmarshall(loadElement("mdservicelist.xml"));
+    mdsl.setSignature(null);
+
+    final Instant issueDate = Instant.now().truncatedTo(ChronoUnit.MILLIS);
+    final Instant nextUpdate = issueDate.plus(1, ChronoUnit.DAYS);
+    mdsl.setIssueDate(issueDate);
+    mdsl.setNextUpdate(nextUpdate);
+
+    final Element element = XMLObjectSupport.marshall(mdsl);
+    Assertions.assertTrue(element.hasAttributeNS(null, MetadataServiceList.ISSUE_DATE_ATTR_NAME));
+    Assertions.assertTrue(element.hasAttributeNS(null, MetadataServiceList.NEXT_UPDATE_ATTR_NAME));
+
+    final MetadataServiceList mdsl2 = (MetadataServiceList) XMLObjectSupport
+        .getUnmarshaller(MetadataServiceList.DEFAULT_ELEMENT_NAME).unmarshall(element);
+    Assertions.assertEquals(issueDate, mdsl2.getIssueDate());
+    Assertions.assertEquals(nextUpdate, mdsl2.getNextUpdate());
   }
 
   /**
