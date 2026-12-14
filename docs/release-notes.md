@@ -24,6 +24,8 @@
 
 - A received name attribute with `LatinScript="1"` was read as `false`, so the value was taken as a non-Latin script variant. The values `1` and `0` are now read as `true` and `false`, and are written back in the same form. See [#56](https://github.com/swedenconnect/opensaml-eidas/issues/56).
 
+- A `MetadataServiceList` with `IssueDate` or `NextUpdate` set could not be marshalled, and failed with a `DOMException`. The attributes are now written without a namespace prefix, as the schema defines them. See [#57](https://github.com/swedenconnect/opensaml-eidas/issues/57).
+
 ### 3.3.3
 
 **Date:** 2026-11-01

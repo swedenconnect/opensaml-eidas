@@ -95,13 +95,13 @@ public interface MetadataServiceList extends SignableSAMLObject {
   String ISSUE_DATE_ATTR_NAME = "IssueDate";
 
   /** QName for the attribute which defines the IssueDate attribute. */
-  QName ISSUE_DATE_ATTR_QNAME = new QName(null, ISSUE_DATE_ATTR_NAME, EidasConstants.EIDAS_SERVICELIST_PREFIX);
+  QName ISSUE_DATE_ATTR_QNAME = new QName(ISSUE_DATE_ATTR_NAME);
 
   /** Attribute label for the NextUpdate attribute. */
   String NEXT_UPDATE_ATTR_NAME = "NextUpdate";
 
   /** QName for the attribute which defines the NextUpdate attribute. */
-  QName NEXT_UPDATE_ATTR_QNAME = new QName(null, NEXT_UPDATE_ATTR_NAME, EidasConstants.EIDAS_SERVICELIST_PREFIX);
+  QName NEXT_UPDATE_ATTR_QNAME = new QName(NEXT_UPDATE_ATTR_NAME);
 
   /** Attribute label for the ID attribute. */
   String ID_ATTR_NAME = "ID";
