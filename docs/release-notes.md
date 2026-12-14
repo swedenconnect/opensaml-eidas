@@ -20,6 +20,8 @@
 
 - A received `DateOfBirth` value with a time zone, such as `1969-11-29Z`, could not be unmarshalled, although it is a valid `xsd:date`. Such values are now accepted, and the time zone is ignored. See [#54](https://github.com/swedenconnect/opensaml-eidas/issues/54).
 
+- When a received `CurrentAddress` attribute was changed and marshalled again, for example by a proxy service, the address was written as plain XML elements instead of the Base64 encoded value. The address is now written as it was received. See [#55](https://github.com/swedenconnect/opensaml-eidas/issues/55).
+
 ### 3.3.3
 
 **Date:** 2026-11-01
