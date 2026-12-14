@@ -18,6 +18,8 @@
 
 - An invalid `NodeCountry`, `Nationality`, `CountryOfBirth`, `CountryOfResidence` or `DateOfBirth` value in a received message made unmarshalling fail with an unchecked exception, such as `IllegalArgumentException`. These cases now give an `UnmarshallingException` that states the reason. See [#53](https://github.com/swedenconnect/opensaml-eidas/issues/53).
 
+- A received `DateOfBirth` value with a time zone, such as `1969-11-29Z`, could not be unmarshalled, although it is a valid `xsd:date`. Such values are now accepted, and the time zone is ignored. See [#54](https://github.com/swedenconnect/opensaml-eidas/issues/54).
+
 ### 3.3.3
 
 **Date:** 2026-11-01

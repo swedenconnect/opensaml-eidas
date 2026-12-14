@@ -16,6 +16,7 @@
 package se.swedenconnect.opensaml.eidas.ext.attributes.impl;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 
 import org.opensaml.core.xml.XMLObject;
@@ -28,6 +29,10 @@ import jakarta.annotation.Nonnull;
 
 /**
  * Thread-safe unmarshaller for {@link DateOfBirthType} objects.
+ * <p>
+ * The value is an {@code xsd:date}, so a time zone is accepted, for example {@code 1969-11-29Z} or
+ * {@code 1969-11-29+01:00}. The time zone is not kept.
+ * </p>
  *
  * @author Martin Lindström
  */
@@ -39,7 +44,7 @@ public class DateOfBirthTypeUnmarshaller extends AbstractXMLObjectUnmarshaller {
       throws UnmarshallingException {
     final DateOfBirthType date = (DateOfBirthType) xmlObject;
     try {
-      date.setDate(LocalDate.parse(elementContent));
+      date.setDate(LocalDate.parse(elementContent, DateTimeFormatter.ISO_DATE));
     }
     catch (final DateTimeParseException e) {
       throw new UnmarshallingException(String.format("Invalid DateOfBirth - %s", e.getMessage()), e);
