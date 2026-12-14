@@ -17,6 +17,7 @@ package se.swedenconnect.opensaml.eidas.ext.attributes;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.opensaml.core.xml.io.UnmarshallingException;
 import org.opensaml.core.xml.util.XMLObjectSupport;
 import org.w3c.dom.Element;
 
@@ -94,6 +95,22 @@ public class DateOfBirthTypeTest extends OpenSAMLTestBase {
     Assertions.assertThrows(IllegalArgumentException.class, () -> {
       date.parseStringValue("69-11-29"); // Not a full year
     });
+  }
+
+  /**
+   * Tests that an invalid date gives an {@link UnmarshallingException}.
+   *
+   * @throws Exception for errors
+   */
+  @Test
+  public void testUnmarshallInvalidDate() throws Exception {
+    final DateOfBirthType date = (DateOfBirthType) XMLObjectSupport.buildXMLObject(DateOfBirthType.TYPE_NAME);
+    date.setDate(1969, 11, 29);
+    final Element xml = XMLObjectSupport.marshall(date);
+    xml.setTextContent("1969-00-00");
+
+    Assertions.assertThrows(UnmarshallingException.class,
+        () -> XMLObjectSupport.getUnmarshaller(DateOfBirthType.TYPE_NAME).unmarshall(xml));
   }
 
 }

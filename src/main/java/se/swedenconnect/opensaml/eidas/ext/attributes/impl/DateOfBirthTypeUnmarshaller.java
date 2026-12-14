@@ -16,9 +16,11 @@
 package se.swedenconnect.opensaml.eidas.ext.attributes.impl;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 
 import org.opensaml.core.xml.XMLObject;
 import org.opensaml.core.xml.io.AbstractXMLObjectUnmarshaller;
+import org.opensaml.core.xml.io.UnmarshallingException;
 
 import se.swedenconnect.opensaml.eidas.ext.attributes.DateOfBirthType;
 
@@ -33,9 +35,15 @@ public class DateOfBirthTypeUnmarshaller extends AbstractXMLObjectUnmarshaller {
 
   /** {@inheritDoc} */
   @Override
-  protected void processElementContent(@Nonnull final XMLObject xmlObject, @Nonnull final String elementContent) {
+  protected void processElementContent(@Nonnull final XMLObject xmlObject, @Nonnull final String elementContent)
+      throws UnmarshallingException {
     final DateOfBirthType date = (DateOfBirthType) xmlObject;
-    date.setDate(LocalDate.parse(elementContent));
+    try {
+      date.setDate(LocalDate.parse(elementContent));
+    }
+    catch (final DateTimeParseException e) {
+      throw new UnmarshallingException(String.format("Invalid DateOfBirth - %s", e.getMessage()), e);
+    }
   }
 
 }

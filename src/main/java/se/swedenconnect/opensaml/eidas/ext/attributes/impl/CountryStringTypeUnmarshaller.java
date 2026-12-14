@@ -16,7 +16,8 @@
 package se.swedenconnect.opensaml.eidas.ext.attributes.impl;
 
 import org.opensaml.core.xml.XMLObject;
-import org.opensaml.core.xml.schema.impl.XSStringUnmarshaller;
+import org.opensaml.core.xml.io.AbstractXMLObjectUnmarshaller;
+import org.opensaml.core.xml.io.UnmarshallingException;
 import se.swedenconnect.opensaml.eidas.ext.attributes.CountryStringType;
 
 import jakarta.annotation.Nonnull;
@@ -26,12 +27,18 @@ import jakarta.annotation.Nonnull;
  *
  * @author Martin Lindström
  */
-public class CountryStringTypeUnmarshaller extends XSStringUnmarshaller {
+public class CountryStringTypeUnmarshaller extends AbstractXMLObjectUnmarshaller {
 
   /** {@inheritDoc} */
   @Override
-  protected void processElementContent(@Nonnull final XMLObject xmlObject, @Nonnull final String elementContent) {
+  protected void processElementContent(@Nonnull final XMLObject xmlObject, @Nonnull final String elementContent)
+      throws UnmarshallingException {
     final CountryStringType countryStringType = (CountryStringType) xmlObject;
-    countryStringType.setValue(elementContent);
+    try {
+      countryStringType.setValue(elementContent);
+    }
+    catch (final IllegalArgumentException e) {
+      throw new UnmarshallingException(e.getMessage(), e);
+    }
   }
 }

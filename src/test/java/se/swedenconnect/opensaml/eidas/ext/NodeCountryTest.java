@@ -17,6 +17,7 @@ package se.swedenconnect.opensaml.eidas.ext;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.opensaml.core.xml.io.UnmarshallingException;
 import org.opensaml.core.xml.util.XMLObjectSupport;
 import org.w3c.dom.Element;
 
@@ -82,6 +83,22 @@ public class NodeCountryTest extends OpenSAMLTestBase {
     Assertions.assertThrows(IllegalArgumentException.class, () -> {
       nc.setNodeCountry("sve");
     });
+  }
+
+  /**
+   * Tests that an invalid country code gives an {@link UnmarshallingException}.
+   *
+   * @throws Exception for errors
+   */
+  @Test
+  public void testUnmarshallBadInput() throws Exception {
+    final NodeCountry nc = (NodeCountry) XMLObjectSupport.buildXMLObject(NodeCountry.DEFAULT_ELEMENT_NAME);
+    nc.setNodeCountry("SE");
+    final Element element = XMLObjectSupport.marshall(nc);
+    element.setTextContent("SWE");
+
+    Assertions.assertThrows(UnmarshallingException.class,
+        () -> XMLObjectSupport.getUnmarshaller(NodeCountry.DEFAULT_ELEMENT_NAME).unmarshall(element));
   }
 
 }
