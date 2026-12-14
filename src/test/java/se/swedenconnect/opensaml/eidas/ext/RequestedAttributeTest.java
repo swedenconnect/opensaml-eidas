@@ -17,9 +17,16 @@ package se.swedenconnect.opensaml.eidas.ext;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.opensaml.core.xml.config.XMLObjectProviderRegistrySupport;
+import org.opensaml.core.xml.schema.XSAny;
 import org.opensaml.core.xml.util.XMLObjectSupport;
 import org.opensaml.saml.saml2.core.Attribute;
+import org.opensaml.saml.saml2.core.AttributeValue;
 import org.w3c.dom.Element;
+
+import javax.xml.namespace.QName;
+import java.io.ByteArrayInputStream;
+import java.nio.charset.StandardCharsets;
 
 import se.swedenconnect.opensaml.eidas.OpenSAMLTestBase;
 import se.swedenconnect.opensaml.eidas.common.EidasConstants;
@@ -69,6 +76,48 @@ public class RequestedAttributeTest extends OpenSAMLTestBase {
     Assertions.assertEquals(ra.isRequiredXSBoolean(), ra2.isRequiredXSBoolean());
     Assertions.assertEquals(ra.getElementQName(), ra2.getElementQName());
     Assertions.assertTrue(ra2.getAttributeValues().isEmpty());
+  }
+
+  /**
+   * Test that {@code <eidas:AttributeValue>} and {@code <saml2:AttributeValue>} children are unmarshalled as attribute
+   * values.
+   *
+   * @throws Exception for errors
+   */
+  @Test
+  public void testUnmarshallAttributeValues() throws Exception {
+    final String xml = """
+        <eidas:RequestedAttribute xmlns:eidas="http://eidas.europa.eu/saml-extensions"
+            xmlns:saml2="urn:oasis:names:tc:SAML:2.0:assertion"
+            Name="http://eidas.europa.eu/attributes/naturalperson/CurrentFamilyName"
+            NameFormat="urn:oasis:names:tc:SAML:2.0:attrname-format:uri" isRequired="true">
+          <eidas:AttributeValue>Doe</eidas:AttributeValue>
+          <saml2:AttributeValue>Smith</saml2:AttributeValue>
+        </eidas:RequestedAttribute>""";
+
+    final Element element = XMLObjectProviderRegistrySupport.getParserPool()
+        .parse(new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8)))
+        .getDocumentElement();
+
+    final RequestedAttribute ra = (RequestedAttribute) XMLObjectSupport
+        .getUnmarshaller(RequestedAttribute.DEFAULT_ELEMENT_NAME).unmarshall(element);
+
+    Assertions.assertEquals(2, ra.getAttributeValues().size());
+    Assertions.assertEquals(
+        new QName(EidasConstants.EIDAS_NS, AttributeValue.DEFAULT_ELEMENT_LOCAL_NAME),
+        ra.getAttributeValues().get(0).getElementQName());
+    Assertions.assertEquals("Doe", ((XSAny) ra.getAttributeValues().get(0)).getTextContent());
+    Assertions.assertEquals(AttributeValue.DEFAULT_ELEMENT_NAME, ra.getAttributeValues().get(1).getElementQName());
+    Assertions.assertEquals("Smith", ((XSAny) ra.getAttributeValues().get(1)).getTextContent());
+
+    // Marshall again and make sure that the values are kept.
+    ra.releaseDOM();
+    ra.releaseChildrenDOM(true);
+    final Element element2 = XMLObjectSupport.marshall(ra);
+    final RequestedAttribute ra2 = (RequestedAttribute) XMLObjectSupport
+        .getUnmarshaller(RequestedAttribute.DEFAULT_ELEMENT_NAME).unmarshall(element2);
+    Assertions.assertEquals(2, ra2.getAttributeValues().size());
+    Assertions.assertEquals("Doe", ((XSAny) ra2.getAttributeValues().get(0)).getTextContent());
   }
 
 }

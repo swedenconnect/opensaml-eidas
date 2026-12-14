@@ -12,7 +12,7 @@
 
 **Date:** _not yet released_
 
-- 
+- A `RequestedAttribute` with `<eidas:AttributeValue>` elements could not be unmarshalled. See [#51](https://github.com/swedenconnect/opensaml-eidas/issues/51).
 
 ### 3.3.3
 

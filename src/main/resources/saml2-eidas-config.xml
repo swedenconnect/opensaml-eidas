@@ -18,7 +18,7 @@
     <ObjectProvider qualifiedName="eidas:RequestedAttribute">
       <BuilderClass className="se.swedenconnect.opensaml.eidas.ext.impl.RequestedAttributeBuilder"/>
       <MarshallingClass className="org.opensaml.saml.saml2.metadata.impl.RequestedAttributeMarshaller"/>
-      <UnmarshallingClass className="org.opensaml.saml.saml2.metadata.impl.RequestedAttributeUnmarshaller"/>
+      <UnmarshallingClass className="se.swedenconnect.opensaml.eidas.ext.impl.RequestedAttributeUnmarshaller"/>
     </ObjectProvider>
 
     <!-- eidas:RequestedAttributes -->
