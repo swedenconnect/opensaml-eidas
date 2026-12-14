@@ -16,6 +16,8 @@
 
 - [RequestedAttributeTemplates](https://github.com/swedenconnect/opensaml-eidas/blob/main/src/main/java/se/swedenconnect/opensaml/eidas/ext/RequestedAttributeTemplates.java) created a `RequestedAttribute` without the `isRequired` attribute when `null` was given, although the eIDAS schema requires it. `null` is now treated as `false`. See [#52](https://github.com/swedenconnect/opensaml-eidas/issues/52).
 
+- An invalid `NodeCountry`, `Nationality`, `CountryOfBirth`, `CountryOfResidence` or `DateOfBirth` value in a received message made unmarshalling fail with an unchecked exception, such as `IllegalArgumentException`. These cases now give an `UnmarshallingException` that states the reason. See [#53](https://github.com/swedenconnect/opensaml-eidas/issues/53).
+
 ### 3.3.3
 
 **Date:** 2026-11-01

@@ -17,6 +17,7 @@ package se.swedenconnect.opensaml.eidas.ext.attributes;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.opensaml.core.xml.io.UnmarshallingException;
 import org.opensaml.core.xml.util.XMLObjectSupport;
 import org.w3c.dom.Element;
 import se.swedenconnect.opensaml.eidas.OpenSAMLTestBase;
@@ -49,6 +50,17 @@ public class CountryStringTypeTest extends OpenSAMLTestBase {
   void testInvalidCountry() throws Exception {
     final NationalityType n = (NationalityType) XMLObjectSupport.buildXMLObject(NationalityType.TYPE_NAME);
     Assertions.assertThrows(IllegalArgumentException.class, () -> n.setValue("SVE"));
+  }
+
+  @Test
+  void testUnmarshallInvalidCountry() throws Exception {
+    final NationalityType n = (NationalityType) XMLObjectSupport.buildXMLObject(NationalityType.TYPE_NAME);
+    n.setValue("SE");
+    final Element element = XMLObjectSupport.marshall(n);
+    element.setTextContent("SWE");
+
+    Assertions.assertThrows(UnmarshallingException.class,
+        () -> XMLObjectSupport.getUnmarshaller(NationalityType.TYPE_NAME).unmarshall(element));
   }
 
   @Test

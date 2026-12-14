@@ -16,6 +16,7 @@
 package se.swedenconnect.opensaml.eidas.ext.impl;
 
 import org.opensaml.core.xml.XMLObject;
+import org.opensaml.core.xml.io.UnmarshallingException;
 import org.opensaml.saml.common.AbstractSAMLObjectUnmarshaller;
 
 import se.swedenconnect.opensaml.eidas.ext.NodeCountry;
@@ -31,9 +32,15 @@ public class NodeCountryUnmarshaller extends AbstractSAMLObjectUnmarshaller {
 
   /** {@inheritDoc} */
   @Override
-  protected void processElementContent(@Nonnull final XMLObject samlObject, @Nonnull final String elementContent) {
+  protected void processElementContent(@Nonnull final XMLObject samlObject, @Nonnull final String elementContent)
+      throws UnmarshallingException {
     final NodeCountry nodeCountry = (NodeCountry) samlObject;
-    nodeCountry.setNodeCountry(elementContent);
+    try {
+      nodeCountry.setNodeCountry(elementContent);
+    }
+    catch (final IllegalArgumentException e) {
+      throw new UnmarshallingException(String.format("Invalid NodeCountry - %s", e.getMessage()), e);
+    }
   }
 
 }
