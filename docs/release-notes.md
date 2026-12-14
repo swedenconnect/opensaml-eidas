@@ -12,7 +12,7 @@
 
 **Date:** _not yet released_
 
-- A `RequestedAttribute` with `<eidas:AttributeValue>` elements could not be unmarshalled. See [#51](https://github.com/swedenconnect/opensaml-eidas/issues/51).
+- An `AuthnRequest` failed to unmarshal if a `RequestedAttribute` held values as `<eidas:AttributeValue>` elements, which is how the eIDAS schema defines them. These elements are now accepted, together with `<saml2:AttributeValue>`. See [#51](https://github.com/swedenconnect/opensaml-eidas/issues/51).
 
 ### 3.3.3
 
