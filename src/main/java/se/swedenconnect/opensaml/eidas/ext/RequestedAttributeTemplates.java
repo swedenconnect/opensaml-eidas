@@ -32,7 +32,7 @@ public class RequestedAttributeTemplates {
   /**
    * Creates a {@code RequestedAttribute} object for the PersonIdentifier attribute.
    *
-   * @param isRequired flag to tell whether the attribute is required
+   * @param isRequired flag to tell whether the attribute is required ({@code null} means {@code false})
    * @param includeFriendlyName flag that tells whether the friendly name should be included
    * @return a {@code RequestedAttribute} object representing the PersonIdentifier attribute
    */
@@ -45,7 +45,7 @@ public class RequestedAttributeTemplates {
   /**
    * Creates a {@code RequestedAttribute} object for the CurrentFamilyName attribute.
    *
-   * @param isRequired flag to tell whether the attribute is required
+   * @param isRequired flag to tell whether the attribute is required ({@code null} means {@code false})
    * @param includeFriendlyName flag that tells whether the friendly name should be included
    * @return a {@code RequestedAttribute} object representing the CurrentFamilyName attribute
    */
@@ -58,7 +58,7 @@ public class RequestedAttributeTemplates {
   /**
    * Creates a {@code RequestedAttribute} object for the CurrentGivenName attribute.
    *
-   * @param isRequired flag to tell whether the attribute is required
+   * @param isRequired flag to tell whether the attribute is required ({@code null} means {@code false})
    * @param includeFriendlyName flag that tells whether the friendly name should be included
    * @return a {@code RequestedAttribute} object representing the CurrentGivenName attribute
    */
@@ -71,7 +71,7 @@ public class RequestedAttributeTemplates {
   /**
    * Creates a {@code RequestedAttribute} object for the DateOfBirth attribute.
    *
-   * @param isRequired flag to tell whether the attribute is required
+   * @param isRequired flag to tell whether the attribute is required ({@code null} means {@code false})
    * @param includeFriendlyName flag that tells whether the friendly name should be included
    * @return a {@code RequestedAttribute} object representing the DateOfBirth attribute
    */
@@ -84,7 +84,7 @@ public class RequestedAttributeTemplates {
   /**
    * Creates a {@code RequestedAttribute} object for the Gender attribute.
    *
-   * @param isRequired flag to tell whether the attribute is required
+   * @param isRequired flag to tell whether the attribute is required ({@code null} means {@code false})
    * @param includeFriendlyName flag that tells whether the friendly name should be included
    * @return a {@code RequestedAttribute} object representing the Gender attribute
    */
@@ -97,7 +97,7 @@ public class RequestedAttributeTemplates {
   /**
    * Creates a {@code RequestedAttribute} object for the CurrentAddress attribute.
    *
-   * @param isRequired flag to tell whether the attribute is required
+   * @param isRequired flag to tell whether the attribute is required ({@code null} means {@code false})
    * @param includeFriendlyName flag that tells whether the friendly name should be included
    * @return a {@code RequestedAttribute} object representing the CurrentAddress attribute
    */
@@ -110,7 +110,7 @@ public class RequestedAttributeTemplates {
   /**
    * Creates a {@code RequestedAttribute} object for the eJusticeNaturalPersonRole attribute.
    *
-   * @param isRequired flag to tell whether the attribute is required
+   * @param isRequired flag to tell whether the attribute is required ({@code null} means {@code false})
    * @param includeFriendlyName flag that tells whether the friendly name should be included
    * @return a {@code RequestedAttribute} object representing the eJusticeNaturalPersonRole attribute
    */
@@ -128,7 +128,7 @@ public class RequestedAttributeTemplates {
    * @param friendlyName the attribute friendly name (optional)
    * @param nameFormat the name format (defaults to {@code urn:oasis:names:tc:SAML:2.0:attrname-format:uri} if the
    *     value is not supplied)
-   * @param isRequired flag to tell whether the attribute is required
+   * @param isRequired flag to tell whether the attribute is required ({@code null} means {@code false})
    * @return a {@code RequestedAttribute} object
    */
   public static RequestedAttribute create(
@@ -141,7 +141,7 @@ public class RequestedAttributeTemplates {
     ra.setName(name);
     ra.setFriendlyName(friendlyName);
     ra.setNameFormat(nameFormat != null ? nameFormat : Attribute.URI_REFERENCE);
-    ra.setIsRequired(isRequired);
+    ra.setIsRequired(isRequired != null ? isRequired : Boolean.FALSE);
     return ra;
   }
 

@@ -34,13 +34,13 @@ import se.swedenconnect.opensaml.eidas.common.EidasConstants;
  *
  *   <complexType name="RequestedAttributeType">
  *     <sequence>
- *       <element ref="eidas:AttributeValue" type="anyType" minOccurs="0" maxOccurs="unbounded"/>
+ *       <element name="AttributeValue" type="anyType" minOccurs="0" maxOccurs="unbounded"/>
  *     </sequence>
  *     <attribute name="Name" type="string" use="required"/>
  *     <attribute name="NameFormat" type="anyURI" use="required"/>
+ *     <attribute name="isRequired" type="boolean" use="required"/>
  *     <attribute name="FriendlyName" type="string" use="optional"/>
  *     <anyAttribute namespace="##other" processContents="lax"/>
- *     <attribute name="isRequired" type="boolean" use="optional"/>
  *   </complexType>
  *
  * </xsd:schema>}
